@@ -1,7 +1,7 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
-  "description": "Personal gym & body weight tracker",
+  "name": "Gym Demo",
+  "short_name": "Gym Demo",
+  "description": "Seguimiento de entrenamientos y peso corporal",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,36 @@
+name: gym-demo
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  api:
+    image: ghcr.io/${GHCR_OWNER}/gym-demo-api:${IMAGE_TAG:-demo}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      TRUST_PROXY: "1"
+    volumes:
+      - ./data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    logging: *logging
+
+  web:
+    image: ghcr.io/${GHCR_OWNER}/gym-demo-web:${IMAGE_TAG:-demo}
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_started }
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8090}:80"
+    environment:
+      BACKEND: api
+      PORT: "3000"
+      CF_CONNECTING_IP: ${CF_CONNECTING_IP:-}
+      REAL_IP_FROM: ${REAL_IP_FROM:-}
+    mem_limit: 256m
+    cpus: 0.5
+    logging: *logging

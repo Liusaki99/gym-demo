@@ -21,10 +21,8 @@ export function BrandMark({ height = 24, color = '#a3e635', className, style }) 
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
-      <svg className="brand-lockup-mark" viewBox="80 169 352 174" aria-hidden="true" focusable="false">
-        {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
-      </svg>
-      <span className="brand-lockup-open">open</span><span className="brand-lockup-gym">Gym</span>
+      {/* Gym Demo: no mark, only the name (the lockup's two colours stay). */}
+      <span className="brand-lockup-open">Gym</span>{' '}<span className="brand-lockup-gym">Demo</span>
     </Tag>
   )
 }
