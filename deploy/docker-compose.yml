@@ -25,7 +25,7 @@ services:
     depends_on:
       api: { condition: service_started }
     ports:
-      - "127.0.0.1:${HOST_PORT:-8090}:80"
+      - "${BIND_ADDR:-127.0.0.1}:${HOST_PORT:-8090}:80"
     environment:
       BACKEND: api
       PORT: "3000"
